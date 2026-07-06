@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡El Lado B de la vida empieza a los 50!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #05000a;
+            color: #ffffff;
+            padding: 30px 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 4px solid #00f0ff;
+            box-shadow: 0 0 25px #ff007f, inset 0 0 15px rgba(0, 240, 255, 0.2);
+            border-radius: 16px;
+            text-align: center;
+        }
+        .header {
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #ff007f;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+            letter-spacing: 2px;
+        }
+        .sub-header {
+            color: #00f0ff;
+            font-size: 1.1em;
+            margin: 10px 0 25px 0;
+            text-shadow: 0 0 8px #00f0ff;
+            font-weight: bold;
+        }
+        
+        /* Cassette Rediseñado: Exactamente como en la imagen */
+        .cassette-container {
+            margin: 25px auto;
+            width: 310px;
+            height: 200px;
+            background: #12091c;
+            border: 3px solid #ff007f;
+            box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.3);
+            border-radius: 14px;
+            padding: 15px;
+            position: relative;
+        }
+        .cassette-label {
+            background: #ff007f;
+            color: #000000;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid #ffff00;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .cassette-wheels {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+        .wheel {
+            width: 45px;
+            height: 45px;
+            background: #1a1a24;
+            border-radius: 50%;
+            border: 5px dashed #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+            position: relative;
+        }
+        
+        /* Animación de rotación de los engranajes */
+        .playing .wheel {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .cassette-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 25px;
+            background: #12091c;
+            border-top: 3px solid #ff007f;
+            border-left: 3px solid #ff007f;
+            border-right: 3px solid #ff007f;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid #ffff00;
+            padding: 15px;
+            margin: 25px 10px;
+            font-style: italic;
+            text-align: left;
+            font-size: 0.95em;
+            line-height: 1.5;
+            box-shadow: inset 5px 0 10px rgba(255,255,0,0.05);
+        }
+        .details-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+        }
+        .details-table td {
+            padding: 12px 5px;
+            vertical-align: top;
+            font-size: 0.95em;
+        }
+        .icon-td {
+            width: 10%;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .label-td {
+            width: 30%;
+            color: #ffff00;
+            font-weight: bold;
+            text-align: left;
+        }
+        .value-td {
+            width: 60%;
+            text-align: left;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+        .btn {
+            display: block;
+            background: transparent;
+            color: #00f0ff;
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+            padding: 14px;
+            margin: 15px 10px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: #00f0ff;
+            color: #0b0214;
+            box-shadow: 0 0 15px #00f0ff;
+        }
+        .btn-primary {
+            color: #ff007f;
+            border-color: #ff007f;
+            box-shadow: 0 0 8px rgba(255, 0, 127, 0.2);
+        }
+        .btn-primary:hover {
+            background: #ff007f;
+            color: #0b0214;
+            box-shadow: 0 0 15px #ff007f;
+        }
+        .stats-section {
+            margin: 30px 10px;
+            text-align: left;
+            font-size: 0.85em;
+        }
+        .stat-row {
+            margin-bottom: 12px;
+        }
+        .stat-label {
+            color: #00f0ff;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .bar-container {
+            background: #181224;
+            border: 1px solid #33254c;
+            height: 16px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .bar-fill {
+            height: 100%;
+        }
+        
+        /* Módulo de música */
+        .music-player-container {
+            margin-top: 35px;
+            padding: 15px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px dashed #00f0ff;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-block;
+            width: 90%;
+            transition: all 0.3s;
+        }
+        .music-player-container:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-style: solid;
+        }
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+        .speaker-icon {
+            font-size: 1.8em;
+            color: #00f0ff;
+            text-shadow: 0 0 8px #00f0ff;
+        }
+        
+        /* Ecualizador animado */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            height: 24px;
+            gap: 3px;
+        }
+        .eq-bar {
+            width: 5px;
+            background-color: #00f0ff;
+            height: 20%;
+            border-radius: 2px 2px 0 0;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+        .playing .eq-bar:nth-child(1) { animation-delay: 0.1s; background-color: #ff007f; }
+        .playing .eq-bar:nth-child(2) { animation-delay: 0.4s; background-color: #00f0ff; }
+        .playing .eq-bar:nth-child(3) { animation-delay: 0.2s; background-color: #ffff00; }
+        .playing .eq-bar:nth-child(4) { animation-delay: 0.6s; background-color: #00f0ff; }
+        .playing .eq-bar:nth-child(5) { animation-delay: 0.3s; background-color: #ff007f; }
+
+        @keyframes bounce {
+            0% { height: 20%; }
+            100% { height: 100%; }
+        }
+        .music-info {
+            font-size: 0.8em;
+            color: #00f0ff;
+            letter-spacing: 0.5px;
+        }
+    </style>
+    <!-- Cargamos la API de YouTube de forma segura para evitar bloqueos locales CORS -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+
+    <div class="header">¡El Lado B de la vida!</div>
+    <div class="sub-header">Empieza a los 50</div>
+
+    <div class="cassette-container" id="cassette-visual">
+        <div class="cassette-label">MixTape: Mis Primeros 50</div>
+        <div class="cassette-wheels">
+            <div class="wheel"></div>
+            <div class="wheel"></div>
+        </div>
+        <div class="cassette-bottom"></div>
+    </div>
+
+    <div class="quote-box">
+        "No tengo 50, tengo 18 con 32 años de experiencia. ¡Ven a comprobar que los 50 son los nuevos 30 en mi fiesta de cumpleaños!"
+    </div>
+
+    <table class="details-table">
+        <tr>
+            <td class="icon-td">📅</td>
+            <td class="label-td">Cuándo:</td>
+            <td class="value-td">Sábado 22 de agosto<br><span style="color: #ff007f; font-weight: bold;">6:00 p.m.</span></td>
+        </tr>
+        <tr>
+            <td class="icon-td">📍</td>
+            <td class="label-td">Dónde:</td>
+            <td class="value-td">Salón Comunal del Barrio<br><span style="color: #888; font-size: 0.85em;">Diagonal 58, Tiribí, San José</span></td>
+        </tr>
+        <tr>
+            <td class="icon-td">🕺</td>
+            <td class="label-td">Dress Code:</td>
+            <td class="value-td">Look de los 80s o 90s (chaquetas de mezclilla, colores neón y copetes altos).</td>
+        </tr>
+    </table>
+
+    <div style="margin: 25px 0 10px 0; color: #ffff00; font-weight: bold; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px;">
+        ⚡ Control de Mandos Interactivos ⚡
+    </div>
+
+    <a href="https://wa.me/16024916296?text=%C2%A1Inscr%C3%ADbeme%20en%20el%20Lado%20B%21%20Confirmado%20ah%C3%AD%20estar%C3%A9%20celebrando." class="btn btn-primary" target="_blank">🟢 Confirmar Asistencia</a>
+    <a href="https://maps.app.goo.gl/w54XzVz1N7Jadz658" class="btn" target="_blank">📍 Cómo Llegar (Google Maps)</a>
+    <a href="https://spotify.com" class="btn" target="_blank">🎵 Sugerir Canción Ochentera</a>
+
+    <div class="stats-section">
+        <div class="stat-row">
+            <div class="stat-label">⚡ Música 80s & 90s (100%)</div>
+            <div class="bar-container"><div class="bar-fill" style="width: 100%; background: #ff007f;"></div></div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-label">💇‍♂️ Copetes Altos & Neón (75%)</div>
+            <div class="bar-container"><div class="bar-fill" style="width: 75%; background: #00f0ff;"></div></div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-label">🔥 Ganas de Bailar (100%)</div>
+            <div class="bar-container"><div class="bar-fill" style="width: 100%; background: #ffff00;"></div></div>
+        </div>
+    </div>
+
+    <!-- REPRODUCTOR INTERACTIVO CON CONEXIÓN INVISIBLE A YOUTUBE -->
+    <div class="music-player-container" id="music-toggle" onclick="toggleMusic()">
+        <div class="player-controls">
+            <span class="speaker-icon" id="volume-icon"> Louie 🔇</span>
+            <div class="equalizer">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+        </div>
+        <div class="music-info" id="player-status">
+            Música de Fondo: 'Don't Stop Believin'' - Journey • <span style="color:#ff007f; font-weight:bold;">Toca para activar</span>
+        </div>
+    </div>
+
+    <!-- Contenedor invisible para el reproductor de YouTube -->
+    <div id="yt-player" style="display: none; width: 0; height: 0; position: absolute; visibility: hidden;"></div>
+
+    <div style="font-size: 0.75em; color: #444; margin: 25px 0 10px 0;">
+        Insert Coin to Play • 1976 - 2026
+    </div>
+
+    <script>
+        let player;
+        const musicToggle = document.getElementById('music-toggle');
+        const cassetteVisual = document.getElementById('cassette-visual');
+        const volumeIcon = document.getElementById('volume-icon');
+        const playerStatus = document.getElementById('player-status');
+        let userPaused = false;
+        let apiReady = false;
+
+        // Inicialización obligatoria de la API de YouTube
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '0',
+                width: '0',
+                videoId: 'VcjzHMhBtf0', // ID oficial de Journey - Don't Stop Believin'
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'VcjzHMhBtf0', // Obligatorio para loops en la API de YT
+                    'modestbranding': 1
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            apiReady = true;
+            volumeIcon.textContent = "🔇";
+        }
+
+        function onPlayerStateChange(event) {
+            // Si el video termina o se pausa externamente por alguna razón
+            if (event.data === YT.PlayerState.PLAYING) {
+                activatePlayingUI();
+            } else {
+                deactivatePlayingUI();
+            }
+        }
+
+        function toggleMusic() {
+            if (!apiReady || !player) return;
+            
+            const state = player.getPlayerState();
+            if (state === YT.PlayerState.PLAYING) {
+                player.pauseVideo();
+                deactivatePlayingUI();
+                userPaused = true;
+                playerStatus.innerHTML = "Música de Fondo: 'Don't Stop Believin'' - Journey • <span style='color:#ffff00;'>Pausado</span>";
+            } else {
+                player.playVideo();
+                activatePlayingUI();
+                userPaused = false;
+            }
+        }
+
+        function activatePlayingUI() {
+            musicToggle.classList.add('playing');
+            cassetteVisual.classList.add('playing');
+            volumeIcon.textContent = "🔊";
+            playerStatus.innerHTML = "Música de Fondo: 'Don't Stop Believin'' - Journey • <span style='color:#00f0ff; font-weight:bold;'>Sonido Activado</span>";
+        }
+
+        function deactivatePlayingUI() {
+            musicToggle.classList.remove('playing');
+            cassetteVisual.classList.remove('playing');
+            volumeIcon.textContent = "🔇";
+        }
+
+        // Ejecutar reproducción automática al primer clic en cualquier zona de la pantalla
+        document.body.addEventListener('click', function() {
+            if (apiReady && player && !userPaused) {
+                const state = player.getPlayerState();
+                if (state !== YT.PlayerState.PLAYING) {
+                    player.playVideo();
+                }
+            }
+        }, { once: false });
+    </script>
+
+</body>
+</html>
